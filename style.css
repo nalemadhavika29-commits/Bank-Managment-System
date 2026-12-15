@@ -1,0 +1,355 @@
+
+/* MyBank - Professional Banking Design */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f5f7;
+    margin: 0;
+    padding: 0;
+    color: #303943;
+    line-height: 1.5;
+}
+
+.container {
+    width: 92%;
+    max-width: 1180px;
+    margin: auto;
+    padding: 25px 0;
+}
+
+header {
+    text-align: left;
+    margin-bottom: 25px;
+    padding: 18px 0;
+    border-bottom: 2px solid #173b63;
+}
+
+header h1 {
+    color: #173b63;
+    font-size: 29px;
+    margin: 0;
+    font-weight: 700;
+}
+
+header p {
+    color: #687583;
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* Balance */
+
+.balance-card {
+    background: #173b63;
+    color: white;
+    padding: 25px 30px;
+    border-radius: 3px;
+    max-width: 100%;
+    margin: 20px 0;
+    text-align: left;
+    box-shadow: none;
+    border-left: 5px solid #b99a56;
+}
+
+.balance-card h3 {
+    font-size: 15px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.balance-card h1 {
+    color: white;
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.balance-card p {
+    color: #e0e7ef;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Navigation Buttons */
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+button {
+    background: #173b63;
+    color: white;
+    padding: 11px 20px;
+    border: 1px solid #173b63;
+    border-radius: 3px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #254f79;
+}
+
+/* Common Sections */
+
+.form-card,
+.account-info,
+.history-section,
+.transfer-section,
+.account-switch-section,
+.register-section {
+    background: white;
+    max-width: 100%;
+    margin: 22px 0;
+    padding: 24px;
+    border: 1px solid #dce1e6;
+    border-radius: 3px;
+    box-shadow: none;
+}
+
+.form-card h2,
+.account-info h2,
+.history-section h2,
+.transfer-section h2,
+.account-switch-section h2,
+.register-section h2 {
+    color: #173b63;
+    text-align: left;
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e6ea;
+}
+
+/* Forms */
+
+.form-card label,
+.transfer-section label,
+.account-switch-section label,
+.register-section label {
+    display: block;
+    margin: 13px 0 7px;
+    font-size: 14px;
+    color: #3e4b58;
+}
+
+.form-card input,
+.transfer-section input,
+.transfer-section select,
+.account-switch-section select,
+.register-section input,
+.register-section select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd2d9;
+    border-radius: 3px;
+    background: white;
+    font-size: 14px;
+    margin-bottom: 12px;
+    color: #303943;
+}
+
+.form-card input:focus,
+.transfer-section input:focus,
+.transfer-section select:focus,
+.account-switch-section select:focus,
+.register-section input:focus,
+.register-section select:focus {
+    outline: 1px solid #173b63;
+    border-color: #173b63;
+}
+
+.form-card button,
+.transfer-section button,
+.account-switch-section button,
+.register-section button {
+    margin-top: 8px;
+}
+
+/* Account Information */
+
+.account-info p {
+    color: #4b5661;
+    font-size: 14px;
+    padding: 9px 0;
+    margin: 0;
+    border-bottom: 1px solid #edf0f2;
+}
+
+/* Transaction History */
+
+.history-section {
+    overflow-x: auto;
+}
+
+.history-section table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.history-section th,
+.history-section td {
+    padding: 13px;
+    border-bottom: 1px solid #e1e5e9;
+    text-align: left;
+}
+
+.history-section th {
+    background: #edf1f5;
+    color: #173b63;
+    font-weight: 600;
+}
+
+/* Filters */
+
+.filter-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+.filter-buttons a {
+    padding: 7px 14px;
+    background: #edf1f5;
+    color: #173b63;
+    text-decoration: none;
+    border: 1px solid #d5dce3;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.filter-buttons a:hover {
+    background: #173b63;
+    color: white;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px;
+    border: 1px solid #cbd2d9;
+    border-radius: 3px;
+}
+
+.search-form a {
+    padding: 10px;
+    color: #173b63;
+    text-decoration: none;
+}
+
+/* Messages */
+
+.message {
+    max-width: 100%;
+    margin: 18px 0;
+    padding: 12px 16px;
+    background: #e8f2eb;
+    color: #24633b;
+    border: 1px solid #c8dfce;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+/* User Header */
+
+.user-header {
+    background: #173b63;
+    color: white;
+    padding: 14px 4%;
+    font-size: 14px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: #737d87;
+    margin-top: 35px;
+    padding: 18px;
+    border-top: 1px solid #dce1e6;
+    font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .container {
+        width: 94%;
+        padding: 15px 0;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .balance-card {
+        padding: 22px;
+    }
+
+    .balance-card h1 {
+        font-size: 29px;
+    }
+
+    .menu {
+        flex-direction: column;
+    }
+
+    .menu button {
+        width: 100%;
+    }
+
+    .form-card,
+    .account-info,
+    .history-section,
+    .transfer-section,
+    .account-switch-section,
+    .register-section {
+        padding: 17px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+
+    .search-form input,
+    .search-form button {
+        width: 100%;
+    }
+
+    .history-section table {
+        font-size: 12px;
+        min-width: 450px;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    button {
+        font-size: 13px;
+    }
+
+    .user-header {
+        padding: 12px;
+        font-size: 13px;
+    }
+}
+

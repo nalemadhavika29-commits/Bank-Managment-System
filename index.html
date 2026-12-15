@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyBank Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="user-header">
+    <span>Welcome, {{ session["username"] }}</span>
+    <a href="{{ url_for('logout') }}">Logout</a>
+</div>
+<div class="container">
+
+    <header>
+        <h1>MyBank Dashboard</h1>
+        <p>Welcome to your banking dashboard</p>
+    </header>
+<section class="account-switch-section">
+
+    <h2>Switch Account</h2>
+
+    <form action="{{ url_for('switch_account') }}" method="POST">
+
+        <label>Select Account</label>
+
+        <select name="account_id" required>
+
+    {% for acc in accounts %}
+
+    <option value="{{ acc['id'] }}"
+        {% if acc['id'] == account['id'] %}selected{% endif %}>
+
+        {{ acc['holder_name'] }} - Account {{ acc['id'] }}
+
+    </option>
+
+    {% endfor %}
+
+</select>
+
+        <button type="submit">Switch Account</button>
+
+    </form>
+    
+<section class="register-section">
+
+    <h2>Open New Bank Account</h2>
+
+    <form action="{{ url_for('register') }}" method="POST">
+
+        <label>Account Holder Name</label>
+        <input
+            type="text"
+            name="holder_name"
+            placeholder="Enter your full name"
+            required
+        >
+
+        <label>Account Type</label>
+        <select name="account_type" required>
+            <option value="">Select Account Type</option>
+            <option value="Savings Account">Savings Account</option>
+            <option value="Current Account">Current Account</option>
+        </select>
+
+        <button type="submit">Create Account</button>
+
+    </form>
+
+</section>
+    <section class="balance-card">
+        <h3>Total Balance</h3>
+        <h1>₹ {{ "{:,}".format(balance) }}</h1>
+        <p>Available Balance</p>
+    </section>
+
+    {% if message %}
+        <div class="message">
+            {{ message }}
+        </div>
+    {% endif %}
+
+    <section class="menu">
+        <button type="button"
+                onclick="document.getElementById('deposit').scrollIntoView({behavior:'smooth'})">
+            Deposit Money
+        </button>
+
+        <button type="button"
+                onclick="document.getElementById('withdraw').scrollIntoView({behavior:'smooth'})">
+            Withdraw Money
+        </button>
+    </section>
+
+    <section class="form-card" id="deposit">
+        <h2>Deposit Money</h2>
+
+        <form action="{{ url_for('deposit') }}" method="POST">
+
+            <label for="deposit-amount">Enter Amount (₹)</label>
+
+            <input type="number"
+                   id="deposit-amount"
+                   name="amount"
+                   placeholder="Enter amount"
+                   min="1"
+                   required>
+
+            <button type="submit">Deposit</button>
+
+        </form>
+    </section>
+
+    <section class="form-card" id="withdraw">
+        <h2>Withdraw Money</h2>
+
+        <form action="{{ url_for('withdraw') }}" method="POST">
+
+            <label for="withdraw-amount">Enter Amount (₹)</label>
+
+            <input type="number"
+                   id="withdraw-amount"
+                   name="amount"
+                   placeholder="Enter amount"
+                   min="1"
+                   required>
+
+            <button type="submit">Withdraw</button>
+
+        </form>
+    </section>
+<section class="transfer-section">
+    <h2>Transfer Money</h2>
+
+    <form action="{{ url_for('transfer') }}" method="POST">
+
+        <label>Select Receiver Account</label>
+
+<select name="receiver_id" required>
+
+    <option value="">Select Account</option>
+
+    {% for acc in accounts %}
+
+        {% if acc['id'] != account['id'] %}
+
+        <option value="{{ acc['id'] }}">
+            {{ acc['holder_name'] }} - Account {{ acc['id'] }}
+        </option>
+
+        {% endif %}
+
+    {% endfor %}
+
+</select>
+
+        <label>Enter Amount (₹)</label>
+        <input type="number"
+               name="amount"
+               placeholder="Enter transfer amount"
+               min="1"
+               required>
+
+        <button type="submit">Transfer Money</button>
+
+    </form>
+</section>
+<section class="history-section">
+
+    <h2>Transaction History</h2>
+    <div class="filter-buttons">
+    <a href="{{ url_for('home') }}">All</a>
+    <a href="{{ url_for('home', filter='Deposit') }}">Deposit</a>
+    <a href="{{ url_for('home', filter='Withdraw') }}">Withdraw</a>
+    <a href="{{ url_for('home', filter='Transfer') }}">Transfer</a>
+</div>
+<form action="{{ url_for('home') }}" method="GET" class="search-form">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search Deposit, Withdraw, Transfer..."
+        value="{{ search_query }}"
+    >
+    <button type="submit">Search</button>
+    <a href="{{ url_for('home') }}">Clear</a>
+</form>
+    {% if transactions %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ transaction["transaction_type"] }}</td>
+                <td>₹ {{ "{:,}".format(transaction["amount"]) }}</td>
+                <td>{{ transaction["date"] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+
+    <p>No transactions available.</p>
+
+    {% endif %}
+
+</section>
+
+
+    <footer>
+        <p>© 2026 MyBank. Educational Demo Project.</p>
+    </footer>
+
+<section class="account-info">
+    <h2>Account Information</h2>
+
+    <p>
+        <strong>Account Holder:</strong>
+        {{ account["holder_name"] }}
+    </p>
+
+    <p>
+        <strong>Account Number:</strong>
+        10000{{ account["id"] }}
+    </p>
+
+    <p>
+        <strong>Account Type:</strong>
+        {{ account["account_type"] }}
+    </p>
+
+    <p>
+        <strong>Available Balance:</strong>
+        ₹ {{ "{:,}".format(account["balance"]) }}
+    </p>
+
+</section>
+</div>
+</body>
+</html>
